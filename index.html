@@ -1,1314 +1,1294 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!DOCTYPE html><html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>JaayQR — Votre boutique, partout</title>  <meta name="description" content="JaayQR permet aux commerces de présenter leurs produits et de recevoir des commandes grâce à un QR code.">  <link rel="stylesheet" href="style.css">  <!-- QR CODE -->  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>  <!-- SUPABASE -->  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><div id="app">  <!-- ======================================================
+       ACCUEIL
+  ======================================================= -->  <section id="homePage" class="page active"><header class="main-header">
 
-  <title>JaayQR — Votre boutique, partout</title>
+  <div class="brand">
+    <div class="brand-icon">JQ</div>
 
-  <meta
-    name="description"
-    content="JaayQR permet aux boutiques de présenter leurs produits et de recevoir des commandes grâce à un QR code."
-  >
+    <div>
+      <strong>JaayQR</strong>
+      <small>Jënd • Jaay • JaayQR</small>
+    </div>
+  </div>
 
-  <link rel="stylesheet" href="style.css">
+  <button class="header-login-btn" onclick="showMerchantLogin()">
+    Espace boutique
+  </button>
 
-  <!-- QR Code -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</header>
 
-  <!-- Supabase -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head>
+<main class="hero">
 
-<body>
+  <div class="hero-content">
 
-<!-- =========================================================
-     APPLICATION
-========================================================= -->
+    <span class="hero-badge">
+      🇸🇳 Pensé pour les commerces au Sénégal
+    </span>
 
-<div id="app">
+    <h1>
+      Votre boutique.
+      <span>Un QR code.</span>
+      Plus de ventes.
+    </h1>
 
-  <!-- =======================================================
-       PAGE D'ACCUEIL
-  ======================================================== -->
+    <p>
+      Créez votre boutique JaayQR, ajoutez vos produits
+      et laissez vos clients commander directement depuis
+      leur téléphone.
+    </p>
 
-  <section id="homePage" class="page active">
+    <div class="hero-actions">
 
-    <header class="main-header">
-
-      <div class="brand">
-        <div class="brand-icon">JQ</div>
-
-        <div>
-          <strong>JaayQR</strong>
-          <small>Jënd • Jaay • JaayQR</small>
-        </div>
-      </div>
-
-      <button
-        class="header-login-btn"
-        onclick="showMerchantLogin()"
-      >
-        Espace boutique
+      <button class="primary-btn" onclick="showMerchantRegister()">
+        Créer ma boutique
       </button>
 
-    </header>
+      <button class="secondary-btn" onclick="showCustomerEntry()">
+        🛍️ Voir une boutique
+      </button>
 
+    </div>
 
-    <main class="hero">
+  </div>
 
-      <div class="hero-content">
+  <div class="hero-visual">
 
-        <span class="hero-badge">
-          🇸🇳 Pensé pour les commerces au Sénégal
-        </span>
+    <div class="phone-mockup">
 
-        <h1>
-          Votre boutique.
-          <span>Un QR code.</span>
-          Plus de ventes.
-        </h1>
+      <div class="phone-top"></div>
 
-        <p>
-          Créez votre boutique JaayQR, ajoutez vos produits
-          et laissez vos clients commander directement depuis
-          leur téléphone.
-        </p>
+      <div class="phone-screen">
 
-        <div class="hero-actions">
+        <div class="mock-store-header">
 
-          <button
-            class="primary-btn"
-            onclick="showMerchantRegister()"
-          >
-            Créer ma boutique
-          </button>
+          <div class="mock-logo">JQ</div>
 
-          <button
-            class="secondary-btn"
-            onclick="showCustomerEntry()"
-          >
-            🛍️ Voir une boutique
-          </button>
-
-        </div>
-
-      </div>
-
-
-      <div class="hero-visual">
-
-        <div class="phone-mockup">
-
-          <div class="phone-top"></div>
-
-          <div class="phone-screen">
-
-            <div class="mock-store-header">
-              <div class="mock-logo">JQ</div>
-
-              <div>
-                <strong>Ma Boutique</strong>
-                <small>Produits disponibles</small>
-              </div>
-            </div>
-
-            <div class="mock-search">
-              🔎 Rechercher un produit
-            </div>
-
-            <div class="mock-products">
-
-              <div class="mock-product">
-                <div class="mock-image">👕</div>
-                <strong>T-shirt</strong>
-                <span>5 000 FCFA</span>
-              </div>
-
-              <div class="mock-product">
-                <div class="mock-image">👟</div>
-                <strong>Chaussures</strong>
-                <span>15 000 FCFA</span>
-              </div>
-
-            </div>
-
+          <div>
+            <strong>Ma Boutique</strong>
+            <small>Produits disponibles</small>
           </div>
 
         </div>
 
-      </div>
-
-    </main>
-
-
-    <section class="features">
-
-      <div class="feature-card">
-        <div class="feature-icon">📱</div>
-        <h3>Un QR personnalisé</h3>
-        <p>
-          Votre logo peut apparaître au centre
-          du QR code de votre boutique.
-        </p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">🛍️</div>
-        <h3>Tous les produits</h3>
-        <p>
-          Vêtements, chaussures, cosmétiques,
-          alimentation, électronique et bien plus.
-        </p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">⚡</div>
-        <h3>Commande rapide</h3>
-        <p>
-          Le client scanne, choisit ses produits
-          et commande sans créer de compte.
-        </p>
-      </div>
-
-    </section>
-
-  </section>
-
-
-  <!-- =======================================================
-       CLIENT — ACCÈS À UNE BOUTIQUE
-  ======================================================== -->
-
-  <section id="customerEntryPage" class="page">
-
-    <div class="simple-page">
-
-      <button
-        class="back-btn"
-        onclick="showPage('homePage')"
-      >
-        ← Retour
-      </button>
-
-      <div class="entry-card">
-
-        <div class="entry-icon">🏪</div>
-
-        <h2>Accéder à une boutique</h2>
-
-        <p>
-          Scannez le QR code de la boutique
-          ou entrez son code.
-        </p>
-
-        <label>Code de la boutique</label>
-
-        <input
-          id="storeCodeInput"
-          type="text"
-          placeholder="Ex : boutique-diop"
-          autocomplete="off"
-        >
-
-        <button
-          class="primary-btn full"
-          onclick="openStoreByCode()"
-        >
-          Voir la boutique
-        </button>
-
-        <div class="divider">
-          <span>ou</span>
+        <div class="mock-search">
+          🔎 Rechercher un produit
         </div>
 
-        <button
-          class="secondary-btn full"
-          onclick="startQRScanner()"
-        >
-          📷 Scanner un QR code
-        </button>
+        <div class="mock-products">
 
-        <div id="qrScannerContainer"></div>
+          <div class="mock-product">
+            <div class="mock-image">👕</div>
+            <strong>T-shirt</strong>
+            <span>5 000 FCFA</span>
+          </div>
+
+          <div class="mock-product">
+            <div class="mock-image">👟</div>
+            <strong>Chaussures</strong>
+            <span>15 000 FCFA</span>
+          </div>
+
+        </div>
 
       </div>
 
     </div>
 
+  </div>
+
+</main>
+
+<section class="features">
+
+  <div class="feature-card">
+    <div class="feature-icon">📱</div>
+    <h3>QR personnalisé</h3>
+    <p>
+      Votre logo peut apparaître au centre du QR code
+      de votre boutique.
+    </p>
+  </div>
+
+  <div class="feature-card">
+    <div class="feature-icon">🛍️</div>
+    <h3>Tous les produits</h3>
+    <p>
+      Vêtements, chaussures, cosmétiques, alimentation,
+      électronique et bien plus.
+    </p>
+  </div>
+
+  <div class="feature-card">
+    <div class="feature-icon">⚡</div>
+    <h3>Commande rapide</h3>
+    <p>
+      Le client scanne, choisit ses produits et commande
+      sans créer de compte.
+    </p>
+  </div>
+
+</section>
+
+  </section>  <!-- ======================================================
+       ACCÈS CLIENT
+  ======================================================= -->  <section id="customerEntryPage" class="page"><div class="simple-page">
+
+  <button class="back-btn" onclick="showPage('homePage')">
+    ← Retour
+  </button>
+
+  <div class="entry-card">
+
+    <div class="entry-icon">🏪</div>
+
+    <h2>Accéder à une boutique</h2>
+
+    <p>
+      Scannez le QR code de la boutique ou entrez son code.
+    </p>
+
+    <label for="storeCodeInput">
+      Code de la boutique
+    </label>
+
+    <input
+      id="storeCodeInput"
+      type="text"
+      placeholder="Ex : boutique-diop"
+      autocomplete="off"
+    >
+
+    <button class="primary-btn full" onclick="openStoreByCode()">
+      Voir la boutique
+    </button>
+
+    <div class="divider">
+      <span>ou</span>
+    </div>
+
+    <button class="secondary-btn full" onclick="startQRScanner()">
+      📷 Scanner un QR code
+    </button>
+
+    <div id="qrScannerContainer"></div>
+
+  </div>
+
+</div>
+
+  </section>  <!-- ======================================================
+       BOUTIQUE CLIENT
+  ======================================================= -->  <section id="storePage" class="page"><header class="store-header">
+
+  <button class="icon-btn" onclick="showPage('homePage')">
+    ←
+  </button>
+
+  <div id="storeHeaderInfo"></div>
+
+  <button class="cart-button" onclick="openCart()">
+    🛒
+    <span id="cartCount">0</span>
+  </button>
+
+</header>
+
+<main class="store-main">
+
+  <div id="storeCover" class="store-cover"></div>
+
+  <div class="store-information">
+
+    <div id="storeLogo" class="store-logo">
+      🏪
+    </div>
+
+    <div>
+      <h1 id="storeName">Boutique</h1>
+      <p id="storeDescription"></p>
+    </div>
+
+  </div>
+
+  <div class="store-contact">
+
+    <span id="storeLocation"></span>
+
+    <a
+      id="storeWhatsapp"
+      href="#"
+      target="_blank"
+      rel="noopener"
+    >
+      WhatsApp
+    </a>
+
+  </div>
+
+  <div class="customer-search">
+
+    <input
+      id="productSearch"
+      type="search"
+      placeholder="🔎 Rechercher un produit..."
+      oninput="filterProducts()"
+    >
+
+  </div>
+
+  <div id="categoryList" class="category-list"></div>
+
+  <section>
+
+    <div class="section-title">
+
+      <div>
+        <h2>Produits</h2>
+        <p id="productResultCount"></p>
+      </div>
+
+    </div>
+
+    <div id="productGrid" class="product-grid"></div>
+
   </section>
 
+</main>
 
-  <!-- =======================================================
-       CLIENT — BOUTIQUE
-  ======================================================== -->
+  </section>  <!-- ======================================================
+       PANIER
+  ======================================================= -->  <section id="cartPage" class="page"><header class="simple-header">
 
-  <section id="storePage" class="page">
+  <button class="back-btn" onclick="showPage('storePage')">
+    ← Continuer mes achats
+  </button>
 
-    <header class="store-header">
+  <h1>Mon panier</h1>
+
+</header>
+
+<main class="cart-main">
+
+  <div id="cartItems" class="cart-items"></div>
+
+  <div id="cartSummary" class="cart-summary"></div>
+
+  <button
+    id="checkoutButton"
+    class="primary-btn full"
+    onclick="openCheckout()"
+  >
+    Commander
+  </button>
+
+</main>
+
+  </section>  <!-- ======================================================
+       CHECKOUT
+  ======================================================= -->  <section id="checkoutPage" class="page"><header class="simple-header">
+
+  <button class="back-btn" onclick="openCart()">
+    ← Panier
+  </button>
+
+  <h1>Finaliser la commande</h1>
+
+</header>
+
+<main class="checkout-main">
+
+  <form id="checkoutForm" onsubmit="submitOrder(event)">
+
+    <div class="form-section">
+
+      <h2>Vos informations</h2>
+
+      <label for="customerName">
+        Nom complet *
+      </label>
+
+      <input
+        id="customerName"
+        type="text"
+        required
+        placeholder="Votre nom"
+      >
+
+      <label for="customerPhone">
+        Téléphone *
+      </label>
+
+      <input
+        id="customerPhone"
+        type="tel"
+        required
+        placeholder="77 000 00 00"
+      >
+
+      <label for="customerEmail">
+        Email <span>(facultatif)</span>
+      </label>
+
+      <input
+        id="customerEmail"
+        type="email"
+        placeholder="exemple@email.com"
+      >
+
+    </div>
+
+
+    <div class="form-section">
+
+      <h2>Livraison</h2>
+
+      <label for="deliveryMethod">
+        Mode
+      </label>
+
+      <select id="deliveryMethod">
+
+        <option value="delivery">
+          Livraison
+        </option>
+
+        <option value="pickup">
+          Retrait en boutique
+        </option>
+
+      </select>
+
+      <label for="deliveryAddress">
+        Adresse
+      </label>
+
+      <textarea
+        id="deliveryAddress"
+        placeholder="Adresse de livraison"
+      ></textarea>
+
+      <label for="customerCity">
+        Ville
+      </label>
+
+      <input
+        id="customerCity"
+        type="text"
+        placeholder="Dakar"
+      >
+
+      <label for="customerNeighborhood">
+        Quartier
+      </label>
+
+      <input
+        id="customerNeighborhood"
+        type="text"
+        placeholder="Votre quartier"
+      >
+
+    </div>
+
+
+    <div class="form-section">
+
+      <h2>Paiement</h2>
+
+      <select id="paymentMethod">
+
+        <option value="cash">
+          Paiement à la livraison
+        </option>
+
+        <option value="wave">
+          Wave
+        </option>
+
+        <option value="orange_money">
+          Orange Money
+        </option>
+
+        <option value="pickup_cash">
+          Paiement au retrait
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <div class="form-section">
+
+      <h2>Note</h2>
+
+      <textarea
+        id="customerNote"
+        placeholder="Une précision pour le vendeur ?"
+      ></textarea>
+
+    </div>
+
+    <div id="checkoutTotal" class="checkout-total"></div>
+
+    <button
+      type="submit"
+      class="primary-btn full"
+    >
+      ✅ Confirmer ma commande
+    </button>
+
+  </form>
+
+</main>
+
+  </section>  <!-- ======================================================
+       CONFIRMATION
+  ======================================================= -->  <section id="successPage" class="page"><div class="success-page">
+
+  <div class="success-icon">
+    ✓
+  </div>
+
+  <h1>Commande confirmée !</h1>
+
+  <p>
+    Votre commande a bien été envoyée à la boutique.
+  </p>
+
+  <div id="orderNumber" class="order-number"></div>
+
+  <p class="small-text">
+    Conservez ce numéro pour suivre votre commande.
+  </p>
+
+  <button
+    class="primary-btn"
+    onclick="showPage('storePage')"
+  >
+    Retour à la boutique
+  </button>
+
+</div>
+
+  </section>  <!-- ======================================================
+       CONNEXION BOUTIQUIER
+  ======================================================= -->  <section id="merchantLoginPage" class="page"><div class="auth-page">
+
+  <button class="back-btn" onclick="showPage('homePage')">
+    ← Retour
+  </button>
+
+  <div class="auth-card">
+
+    <div class="brand centered">
+
+      <div class="brand-icon">
+        JQ
+      </div>
+
+      <strong>JaayQR</strong>
+
+    </div>
+
+    <h1>Bienvenue</h1>
+
+    <p>
+      Connectez-vous à votre espace boutique.
+    </p>
+
+    <form id="loginForm" onsubmit="merchantLogin(event)">
+
+      <label for="loginEmail">
+        Email
+      </label>
+
+      <input
+        id="loginEmail"
+        type="email"
+        required
+        placeholder="votre@email.com"
+      >
+
+      <label for="loginPassword">
+        Mot de passe
+      </label>
+
+      <input
+        id="loginPassword"
+        type="password"
+        required
+        placeholder="••••••••"
+      >
 
       <button
-        class="icon-btn"
-        onclick="showPage('homePage')"
+        type="submit"
+        class="primary-btn full"
       >
-        ←
+        Se connecter
       </button>
 
-      <div id="storeHeaderInfo">
-        <!-- rempli par JS -->
-      </div>
+    </form>
 
-      <button
-        class="cart-button"
-        onclick="openCart()"
-      >
-        🛒
-        <span id="cartCount">0</span>
+    <p class="auth-switch">
+
+      Vous n'avez pas encore de boutique ?
+
+      <button onclick="showMerchantRegister()">
+        Créer une boutique
       </button>
 
-    </header>
+    </p>
 
+  </div>
 
-    <main class="store-main">
+</div>
 
-      <div id="storeCover" class="store-cover">
-        <!-- couverture -->
+  </section>  <!-- ======================================================
+       INSCRIPTION BOUTIQUIER
+  ======================================================= -->  <section id="merchantRegisterPage" class="page"><div class="auth-page">
+
+  <button class="back-btn" onclick="showPage('homePage')">
+    ← Retour
+  </button>
+
+  <div class="auth-card wide">
+
+    <div class="brand centered">
+
+      <div class="brand-icon">
+        JQ
       </div>
 
+      <strong>JaayQR</strong>
 
-      <div class="store-information">
+    </div>
 
-        <div id="storeLogo" class="store-logo">
-          🏪
-        </div>
+    <h1>Créer ma boutique</h1>
 
-        <div>
-          <h1 id="storeName">Boutique</h1>
-          <p id="storeDescription"></p>
-        </div>
+    <p>
+      Créez votre compte et votre boutique en quelques étapes.
+    </p>
 
-      </div>
+    <form id="registerForm" onsubmit="merchantRegister(event)">
 
+      <div class="form-section">
 
-      <div class="store-contact">
+        <h2>Votre compte</h2>
 
-        <span id="storeLocation"></span>
-
-        <a
-          id="storeWhatsapp"
-          href="#"
-          target="_blank"
-          rel="noopener"
-        >
-          WhatsApp
-        </a>
-
-      </div>
-
-
-      <div class="customer-search">
+        <label for="registerName">
+          Nom complet *
+        </label>
 
         <input
-          id="productSearch"
-          type="search"
-          placeholder="🔎 Rechercher un produit..."
-          oninput="filterProducts()"
+          id="registerName"
+          type="text"
+          required
+          placeholder="Votre nom"
+        >
+
+        <label for="registerPhone">
+          Téléphone *
+        </label>
+
+        <input
+          id="registerPhone"
+          type="tel"
+          required
+          placeholder="77 000 00 00"
+        >
+
+        <label for="registerEmail">
+          Email *
+        </label>
+
+        <input
+          id="registerEmail"
+          type="email"
+          required
+          placeholder="votre@email.com"
+        >
+
+        <label for="registerPassword">
+          Mot de passe *
+        </label>
+
+        <input
+          id="registerPassword"
+          type="password"
+          minlength="6"
+          required
+          placeholder="Minimum 6 caractères"
         >
 
       </div>
 
 
-      <div
-        id="categoryList"
-        class="category-list"
-      >
-        <!-- catégories -->
-      </div>
+      <div class="form-section">
 
+        <h2>Ma boutique</h2>
 
-      <section>
+        <label for="registerStoreName">
+          Nom de la boutique *
+        </label>
 
-        <div class="section-title">
-
-          <div>
-            <h2>Produits</h2>
-            <p id="productResultCount"></p>
-          </div>
-
-        </div>
-
-        <div
-          id="productGrid"
-          class="product-grid"
+        <input
+          id="registerStoreName"
+          type="text"
+          required
+          placeholder="Ex : Boutique Diop"
         >
-          <!-- produits -->
-        </div>
 
-      </section>
+        <label for="registerStoreSlug">
+          Identifiant de la boutique *
+        </label>
 
-    </main>
+        <input
+          id="registerStoreSlug"
+          type="text"
+          required
+          placeholder="boutique-diop"
+        >
 
-  </section>
+        <small>
+          Cet identifiant sera utilisé pour accéder à votre boutique.
+        </small>
 
+        <label for="registerStoreDescription">
+          Description
+        </label>
 
-  <!-- =======================================================
-       CLIENT — PANIER
-  ======================================================== -->
+        <textarea
+          id="registerStoreDescription"
+          placeholder="Présentez votre boutique..."
+        ></textarea>
 
-  <section id="cartPage" class="page">
+        <label for="registerStorePhone">
+          Téléphone de la boutique
+        </label>
 
-    <header class="simple-header">
+        <input
+          id="registerStorePhone"
+          type="tel"
+          placeholder="77 000 00 00"
+        >
 
-      <button
-        class="back-btn"
-        onclick="showPage('storePage')"
-      >
-        ← Continuer mes achats
-      </button>
+        <label for="registerStoreWhatsapp">
+          WhatsApp
+        </label>
 
-      <h1>Mon panier</h1>
+        <input
+          id="registerStoreWhatsapp"
+          type="tel"
+          placeholder="77 000 00 00"
+        >
 
-    </header>
+        <label for="registerStoreCity">
+          Ville
+        </label>
 
+        <input
+          id="registerStoreCity"
+          type="text"
+          value="Dakar"
+        >
 
-    <main class="cart-main">
+        <label for="registerStoreNeighborhood">
+          Quartier
+        </label>
 
-      <div
-        id="cartItems"
-        class="cart-items"
-      >
-        <!-- panier -->
+        <input
+          id="registerStoreNeighborhood"
+          type="text"
+        >
+
+        <label for="registerStoreAddress">
+          Adresse
+        </label>
+
+        <input
+          id="registerStoreAddress"
+          type="text"
+        >
+
       </div>
 
-
-      <div
-        id="cartSummary"
-        class="cart-summary"
-      >
-        <!-- résumé -->
-      </div>
-
-
       <button
-        id="checkoutButton"
+        type="submit"
         class="primary-btn full"
-        onclick="openCheckout()"
       >
-        Commander
+        🚀 Créer ma boutique
       </button>
 
-    </main>
+    </form>
 
-  </section>
+    <p class="auth-switch">
 
+      Vous avez déjà un compte ?
 
-  <!-- =======================================================
-       CLIENT — COMMANDE
-  ======================================================== -->
-
-  <section id="checkoutPage" class="page">
-
-    <header class="simple-header">
-
-      <button
-        class="back-btn"
-        onclick="openCart()"
-      >
-        ← Panier
+      <button onclick="showMerchantLogin()">
+        Se connecter
       </button>
 
-      <h1>Finaliser la commande</h1>
+    </p>
 
-    </header>
+  </div>
+
+</div>
+
+  </section>  <!-- ======================================================
+       DASHBOARD BOUTIQUIER
+  ======================================================= -->  <section id="dashboardPage" class="page"><header class="dashboard-header">
+
+  <div class="brand">
+
+    <div id="dashboardLogo" class="brand-icon">
+      JQ
+    </div>
+
+    <div>
+      <strong id="dashboardStoreName">
+        Ma boutique
+      </strong>
+
+      <small>
+        Espace boutique
+      </small>
+    </div>
+
+  </div>
+
+  <button
+    class="header-login-btn"
+    onclick="merchantLogout()"
+  >
+    Déconnexion
+  </button>
+
+</header>
 
 
-    <main class="checkout-main">
+<main class="dashboard">
+
+  <aside class="dashboard-sidebar">
+
+    <button
+      class="dashboard-nav active"
+      onclick="showDashboardSection('overview')"
+    >
+      📊 Tableau de bord
+    </button>
+
+    <button
+      class="dashboard-nav"
+      onclick="showDashboardSection('products')"
+    >
+      🛍️ Produits
+    </button>
+
+    <button
+      class="dashboard-nav"
+      onclick="showDashboardSection('orders')"
+    >
+      📦 Commandes
+    </button>
+
+    <button
+      class="dashboard-nav"
+      onclick="showDashboardSection('store')"
+    >
+      🏪 Ma boutique
+    </button>
+
+    <button
+      class="dashboard-nav"
+      onclick="showDashboardSection('qr')"
+    >
+      📱 Mon QR code
+    </button>
+
+  </aside>
+
+
+  <section class="dashboard-content">
+
+
+    <!-- ================= OVERVIEW ================= -->
+
+    <div
+      id="dashboardOverview"
+      class="dashboard-section active"
+    >
+
+      <div class="dashboard-title">
+
+        <div>
+          <h1>Bonjour 👋</h1>
+          <p>
+            Voici l'activité de votre boutique.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <span>Produits</span>
+          <strong id="statProducts">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>Commandes</span>
+          <strong id="statOrders">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>En attente</span>
+          <strong id="statPending">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>Ventes</span>
+          <strong id="statSales">0 FCFA</strong>
+        </div>
+
+      </div>
+
+
+      <div class="dashboard-card">
+
+        <div class="card-header">
+
+          <h2>Dernières commandes</h2>
+
+          <button onclick="showDashboardSection('orders')">
+            Voir tout
+          </button>
+
+        </div>
+
+        <div id="recentOrders"></div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================= PRODUCTS ================= -->
+
+    <div
+      id="dashboardProducts"
+      class="dashboard-section"
+    >
+
+      <div class="dashboard-title">
+
+        <div>
+          <h1>Mes produits</h1>
+          <p>
+            Gérez votre catalogue.
+          </p>
+        </div>
+
+        <button
+          class="primary-btn"
+          onclick="openProductModal()"
+        >
+          + Ajouter un produit
+        </button>
+
+      </div>
+
+      <div
+        id="merchantProducts"
+        class="merchant-products"
+      ></div>
+
+    </div>
+
+
+    <!-- ================= ORDERS ================= -->
+
+    <div
+      id="dashboardOrders"
+      class="dashboard-section"
+    >
+
+      <div class="dashboard-title">
+
+        <div>
+          <h1>Commandes</h1>
+          <p>
+            Gérez les commandes de vos clients.
+          </p>
+        </div>
+
+      </div>
+
+      <div
+        id="merchantOrders"
+        class="merchant-orders"
+      ></div>
+
+    </div>
+
+
+    <!-- ================= STORE ================= -->
+
+    <div
+      id="dashboardStore"
+      class="dashboard-section"
+    >
+
+      <div class="dashboard-title">
+
+        <div>
+          <h1>Ma boutique</h1>
+          <p>
+            Personnalisez votre boutique.
+          </p>
+        </div>
+
+      </div>
+
 
       <form
-        id="checkoutForm"
-        onsubmit="submitOrder(event)"
+        id="storeSettingsForm"
+        onsubmit="saveStoreSettings(event)"
+        class="dashboard-card"
       >
 
-        <div class="form-section">
+        <label for="settingsStoreName">
+          Nom de la boutique
+        </label>
 
-          <h2>Vos informations</h2>
-
-          <label>
-            Nom complet *
-          </label>
-
-          <input
-            id="customerName"
-            type="text"
-            required
-            placeholder="Votre nom"
-          >
-
-
-          <label>
-            Téléphone *
-          </label>
-
-          <input
-            id="customerPhone"
-            type="tel"
-            required
-            placeholder="77 000 00 00"
-          >
-
-
-          <label>
-            Email
-            <span>(facultatif)</span>
-          </label>
-
-          <input
-            id="customerEmail"
-            type="email"
-            placeholder="exemple@email.com"
-          >
-
-        </div>
-
-
-        <div class="form-section">
-
-          <h2>Livraison</h2>
-
-          <label>
-            Mode
-          </label>
-
-          <select id="deliveryMethod">
-
-            <option value="delivery">
-              Livraison
-            </option>
-
-            <option value="pickup">
-              Retrait en boutique
-            </option>
-
-          </select>
-
-
-          <label>
-            Adresse
-          </label>
-
-          <textarea
-            id="deliveryAddress"
-            placeholder="Adresse de livraison"
-          ></textarea>
-
-
-          <label>
-            Ville
-          </label>
-
-          <input
-            id="customerCity"
-            type="text"
-            placeholder="Dakar"
-          >
-
-
-          <label>
-            Quartier
-          </label>
-
-          <input
-            id="customerNeighborhood"
-            type="text"
-            placeholder="Votre quartier"
-          >
-
-        </div>
-
-
-        <div class="form-section">
-
-          <h2>Paiement</h2>
-
-          <select id="paymentMethod">
-
-            <option value="cash">
-              Paiement à la livraison
-            </option>
-
-            <option value="wave">
-              Wave
-            </option>
-
-            <option value="orange_money">
-              Orange Money
-            </option>
-
-            <option value="pickup_cash">
-              Paiement au retrait
-            </option>
-
-          </select>
-
-        </div>
-
-
-        <div class="form-section">
-
-          <h2>Note</h2>
-
-          <textarea
-            id="customerNote"
-            placeholder="Une précision pour le vendeur ?"
-          ></textarea>
-
-        </div>
-
-
-        <div
-          id="checkoutTotal"
-          class="checkout-total"
+        <input
+          id="settingsStoreName"
+          type="text"
+          required
         >
+
+        <label for="settingsStoreDescription">
+          Description
+        </label>
+
+        <textarea
+          id="settingsStoreDescription"
+        ></textarea>
+
+        <label for="settingsStorePhone">
+          Téléphone
+        </label>
+
+        <input
+          id="settingsStorePhone"
+          type="tel"
+        >
+
+        <label for="settingsStoreWhatsapp">
+          WhatsApp
+        </label>
+
+        <input
+          id="settingsStoreWhatsapp"
+          type="tel"
+        >
+
+        <label for="settingsStoreCity">
+          Ville
+        </label>
+
+        <input
+          id="settingsStoreCity"
+          type="text"
+        >
+
+        <label for="settingsStoreNeighborhood">
+          Quartier
+        </label>
+
+        <input
+          id="settingsStoreNeighborhood"
+          type="text"
+        >
+
+        <label for="settingsStoreAddress">
+          Adresse
+        </label>
+
+        <input
+          id="settingsStoreAddress"
+          type="text"
+        >
+
+
+        <div class="upload-box">
+
+          <strong>
+            Logo de la boutique
+          </strong>
+
+          <p>
+            Votre logo sera utilisé sur votre boutique
+            et au centre de votre QR code.
+          </p>
+
+          <input
+            id="storeLogoFile"
+            type="file"
+            accept="image/*"
+          >
+
+        </div>
+
+
+        <div class="upload-box">
+
+          <strong>
+            Image de couverture
+          </strong>
+
+          <input
+            id="storeCoverFile"
+            type="file"
+            accept="image/*"
+          >
+
         </div>
 
 
         <button
           type="submit"
-          class="primary-btn full"
+          class="primary-btn"
         >
-          ✅ Confirmer ma commande
+          💾 Enregistrer les modifications
         </button>
 
       </form>
 
-    </main>
-
-  </section>
-
-
-  <!-- =======================================================
-       CLIENT — CONFIRMATION
-  ======================================================== -->
-
-  <section id="successPage" class="page">
-
-    <div class="success-page">
-
-      <div class="success-icon">
-        ✓
-      </div>
-
-      <h1>Commande confirmée !</h1>
-
-      <p>
-        Votre commande a bien été envoyée
-        à la boutique.
-      </p>
-
-      <div
-        id="orderNumber"
-        class="order-number"
-      >
-      </div>
-
-      <p class="small-text">
-        Conservez ce numéro pour suivre
-        votre commande.
-      </p>
-
-      <button
-        class="primary-btn"
-        onclick="showPage('storePage')"
-      >
-        Retour à la boutique
-      </button>
-
     </div>
 
-  </section>
 
+    <!-- ================= QR ================= -->
 
-  <!-- =======================================================
-       BOUTIQUIER — CONNEXION
-  ======================================================== -->
+    <div
+      id="dashboardQr"
+      class="dashboard-section"
+    >
 
-  <section id="merchantLoginPage" class="page">
-
-    <div class="auth-page">
-
-      <button
-        class="back-btn"
-        onclick="showPage('homePage')"
-      >
-        ← Retour
-      </button>
-
-
-      <div class="auth-card">
-
-        <div class="brand centered">
-
-          <div class="brand-icon">
-            JQ
-          </div>
-
-          <strong>JaayQR</strong>
-
-        </div>
-
-        <h1>Bienvenue</h1>
-
-        <p>
-          Connectez-vous à votre espace boutique.
-        </p>
-
-
-        <form
-          id="loginForm"
-          onsubmit="merchantLogin(event)"
-        >
-
-          <label>Email</label>
-
-          <input
-            id="loginEmail"
-            type="email"
-            required
-            placeholder="votre@email.com"
-          >
-
-
-          <label>Mot de passe</label>
-
-          <input
-            id="loginPassword"
-            type="password"
-            required
-            placeholder="••••••••"
-          >
-
-
-          <button
-            type="submit"
-            class="primary-btn full"
-          >
-            Se connecter
-          </button>
-
-        </form>
-
-
-        <p class="auth-switch">
-
-          Vous n'avez pas encore de boutique ?
-
-          <button
-            onclick="showMerchantRegister()"
-          >
-            Créer une boutique
-          </button>
-
-        </p>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- =======================================================
-       BOUTIQUIER — INSCRIPTION
-  ======================================================== -->
-
-  <section id="merchantRegisterPage" class="page">
-
-    <div class="auth-page">
-
-      <button
-        class="back-btn"
-        onclick="showPage('homePage')"
-      >
-        ← Retour
-      </button>
-
-
-      <div class="auth-card wide">
-
-        <div class="brand centered">
-
-          <div class="brand-icon">
-            JQ
-          </div>
-
-          <strong>JaayQR</strong>
-
-        </div>
-
-        <h1>Créer ma boutique</h1>
-
-        <p>
-          Créez votre compte et votre boutique
-          en quelques étapes.
-        </p>
-
-
-        <form
-          id="registerForm"
-          onsubmit="merchantRegister(event)"
-        >
-
-          <div class="form-section">
-
-            <h2>Votre compte</h2>
-
-            <label>
-              Nom complet *
-            </label>
-
-            <input
-              id="registerName"
-              type="text"
-              required
-              placeholder="Votre nom"
-            >
-
-
-            <label>
-              Téléphone *
-            </label>
-
-            <input
-              id="registerPhone"
-              type="tel"
-              required
-              placeholder="77 000 00 00"
-            >
-
-
-            <label>
-              Email *
-            </label>
-
-            <input
-              id="registerEmail"
-              type="email"
-              required
-              placeholder="votre@email.com"
-            >
-
-
-            <label>
-              Mot de passe *
-            </label>
-
-            <input
-              id="registerPassword"
-              type="password"
-              minlength="6"
-              required
-              placeholder="Minimum 6 caractères"
-            >
-
-          </div>
-
-
-          <div class="form-section">
-
-            <h2>Ma boutique</h2>
-
-            <label>
-              Nom de la boutique *
-            </label>
-
-            <input
-              id="registerStoreName"
-              type="text"
-              required
-              placeholder="Ex : Boutique Diop"
-            >
-
-
-            <label>
-              Identifiant de la boutique *
-            </label>
-
-            <input
-              id="registerStoreSlug"
-              type="text"
-              required
-              placeholder="boutique-diop"
-            >
-
-            <small>
-              Cet identifiant sera utilisé pour accéder
-              à votre boutique.
-            </small>
-
-
-            <label>
-              Description
-            </label>
-
-            <textarea
-              id="registerStoreDescription"
-              placeholder="Présentez votre boutique..."
-            ></textarea>
-
-
-            <label>
-              Téléphone de la boutique
-            </label>
-
-            <input
-              id="registerStorePhone"
-              type="tel"
-              placeholder="77 000 00 00"
-            >
-
-
-            <label>
-              WhatsApp
-            </label>
-
-            <input
-              id="registerStoreWhatsapp"
-              type="tel"
-              placeholder="77 000 00 00"
-            >
-
-
-            <label>
-              Ville
-            </label>
-
-            <input
-              id="registerStoreCity"
-              type="text"
-              value="Dakar"
-            >
-
-
-            <label>
-              Quartier
-            </label>
-
-            <input
-              id="registerStoreNeighborhood"
-              type="text"
-            >
-
-
-            <label>
-              Adresse
-            </label>
-
-            <input
-              id="registerStoreAddress"
-              type="text"
-            >
-
-          </div>
-
-
-          <button
-            type="submit"
-            class="primary-btn full"
-          >
-            🚀 Créer ma boutique
-          </button>
-
-        </form>
-
-
-        <p class="auth-switch">
-
-          Vous avez déjà un compte ?
-
-          <button
-            onclick="showMerchantLogin()"
-          >
-            Se connecter
-          </button>
-
-        </p>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- =======================================================
-       DASHBOARD BOUTIQUIER
-  ======================================================== -->
-
-  <section id="dashboardPage" class="page">
-
-    <header class="dashboard-header">
-
-      <div class="brand">
-
-        <div
-          id="dashboardLogo"
-          class="brand-icon"
-        >
-          JQ
-        </div>
+      <div class="dashboard-title">
 
         <div>
-          <strong id="dashboardStoreName">
-            Ma boutique
-          </strong>
+          <h1>Mon QR code</h1>
 
-          <small>
-            Espace boutique
-          </small>
+          <p>
+            Partagez votre boutique avec vos clients.
+          </p>
         </div>
 
       </div>
 
 
-      <button
-        class="header-login-btn"
-        onclick="merchantLogout()"
-      >
-        Déconnexion
-      </button>
+      <div class="dashboard-card qr-card">
 
-    </header>
-
-
-    <main class="dashboard">
-
-      <aside class="dashboard-sidebar">
-
-        <button
-          class="dashboard-nav active"
-          onclick="showDashboardSection('overview')"
-        >
-          📊 Tableau de bord
-        </button>
-
-        <button
-          class="dashboard-nav"
-          onclick="showDashboardSection('products')"
-        >
-          🛍️ Produits
-        </button>
-
-        <button
-          class="dashboard-nav"
-          onclick="showDashboardSection('orders')"
-        >
-          📦 Commandes
-        </button>
-
-        <button
-          class="dashboard-nav"
-          onclick="showDashboardSection('store')"
-        >
-          🏪 Ma boutique
-        </button>
-
-        <button
-          class="dashboard-nav"
-          onclick="showDashboardSection('qr')"
-        >
-          📱 Mon QR code
-        </button>
-
-      </aside>
-
-
-      <section class="dashboard-content">
-
-        <!-- ================================================
-             OVERVIEW
-        ================================================= -->
+        <div id="qrStorePreview"></div>
 
         <div
-          id="dashboardOverview"
-          class="dashboard-section active"
+          id="storeQRCode"
+          class="store-qrcode"
+        ></div>
+
+        <p id="qrStoreUrl"></p>
+
+        <button
+          class="primary-btn"
+          onclick="downloadQRCode()"
         >
+          ⬇️ Télécharger mon QR code
+        </button>
 
-          <div class="dashboard-title">
-
-            <div>
-              <h1>Bonjour 👋</h1>
-              <p>
-                Voici l'activité de votre boutique.
-              </p>
-            </div>
-
-          </div>
-
-
-          <div class="stats-grid">
-
-            <div class="stat-card">
-
-              <span>Produits</span>
-
-              <strong id="statProducts">
-                0
-              </strong>
-
-            </div>
-
-
-            <div class="stat-card">
-
-              <span>Commandes</span>
-
-              <strong id="statOrders">
-                0
-              </strong>
-
-            </div>
-
-
-            <div class="stat-card">
-
-              <span>En attente</span>
-
-              <strong id="statPending">
-                0
-              </strong>
-
-            </div>
-
-
-            <div class="stat-card">
-
-              <span>Ventes</span>
-
-              <strong id="statSales">
-                0 FCFA
-              </strong>
-
-            </div>
-
-          </div>
-
-
-          <div class="dashboard-card">
-
-            <div class="card-header">
-
-              <h2>Dernières commandes</h2>
-
-              <button
-                onclick="showDashboardSection('orders')"
-              >
-                Voir tout
-              </button>
-
-            </div>
-
-            <div id="recentOrders">
-              <!-- commandes -->
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <!-- ================================================
-             PRODUCTS
-        ================================================= -->
-
-        <div
-          id="dashboardProducts"
-          class="dashboard-section"
+        <button
+          class="secondary-btn"
+          onclick="copyStoreLink()"
         >
+          🔗 Copier le lien de ma boutique
+        </button>
 
-          <div class="dashboard-title">
+      </div>
 
-            <div>
-              <h1>Mes produits</h1>
-              <p>
-                Gérez votre catalogue.
-              </p>
-            </div>
+    </div>
 
-            <button
-              class="primary-btn"
-              onclick="openProductModal()"
-            >
-              + Ajouter un produit
-            </button>
+  </section>
 
-          </div>
+</main>
 
+  </section>  <!-- ======================================================
+       MODALE PRODUIT
+  ======================================================= -->  <div
+    id="productModal"
+    class="modal"
+    aria-hidden="true"
+  ><div class="modal-overlay" onclick="closeProductModal()"></div>
 
-          <div
-            id="merchantProducts"
-            class="merchant-products"
-          >
-            <!-- produits -->
-          </div>
+<div class="modal-content">
 
-        </div>
+  <button
+    class="modal-close"
+    onclick="closeProductModal()"
+    aria-label="Fermer"
+  >
+    ×
+  </button>
 
+  <h2 id="productModalTitle">
+    Ajouter un produit
+  </h2>
 
-        <!-- ================================================
-             ORDERS
-        ================================================= -->
+  <form
+    id="productForm"
+    onsubmit="saveProduct(event)"
+  >
 
-        <div
-          id="dashboardOrders"
-          class="dashboard-section"
-        >
+    <input
+      type="hidden"
+      id="productId"
+    >
 
-          <div class="dashboard-title">
+    <label for="productName">
+      Nom du produit *
+    </label>
 
-            <div>
-              <h1>Commandes</h1>
-              <p>
-                Gérez les commandes de vos clients.
-              </p>
-            </div>
+    <input
+      id="productName"
+      type="text"
+      required
+      placeholder="Ex : T-shirt Nike"
+    >
 
-          </div>
+    <label for="productCategory">
+      Catégorie
+    </label>
 
+    <select id="productCategory"></select>
 
-          <div
-            id="merchantOrders"
-            class="merchant-orders"
-          >
-            <!-- commandes -->
-          </div>
+    <label for="productDescription">
+      Description
+    </label>
 
-        </div>
+    <textarea
+      id="productDescription"
+      placeholder="Description du produit"
+    ></textarea>
 
+    <label for="productPrice">
+      Prix (FCFA) *
+    </label>
 
-        <!-- ================================================
-             STORE
-        ================================================= -->
+    <input
+      id="productPrice"
+      type="number"
+      min="0"
+      step="1"
+      required
+      placeholder="5000"
+    >
 
-        <div
-          id="dashboardStore"
-          class="dashboard-section"
-        >
+    <label for="productSalePrice">
+      Prix promotionnel
+    </label>
 
-          <div class="dashboard-title">
+    <input
+      id="productSalePrice"
+      type="number"
+      min="0"
+      step="1"
+      placeholder="4500"
+    >
 
-            <div>
-              <h1>Ma boutique</h1>
-              <p>
-                Personnalisez votre boutique.
-              </p>
-            </div>
+    <label for="productStock">
+      Stock
+    </label>
 
-          </div>
+    <input
+      id="productStock"
+      type="number"
+      min="0"
+      step="1"
+      value="0"
+    >
 
+    <label for="productBrand">
+      Marque
+    </label>
 
-          <form
-            id="storeSettingsForm"
-            onsubmit="saveStoreSettings(event)"
-            class="dashboard-card"
-          >
+    <input
+      id="productBrand"
+      type="text"
+      placeholder="Marque"
+    >
 
-            <label>
-              Nom de la boutique
-            </label>
+    <label for="productSku">
+      Référence / SKU
+    </label>
 
-            <input
-              id="settingsStoreName"
-              type="text"
-              required
-            >
+    <input
+      id="productSku"
+      type="text"
+      placeholder="SKU-001"
+    >
 
+    <label for="productImageFile">
+      Photo du produit
+    </label>
 
-            <label>
-              Description
-            </label>
+    <input
+      id="productImageFile"
+      type="file"
+      accept="image/*"
+    >
 
-            <textarea
-              id="settingsStoreDescription"
-            ></textarea>
+    <button
+      type="submit"
+      class="primary-btn full"
+    >
+      💾 Enregistrer le produit
+    </button>
 
+  </form>
 
-            <label>
-              Téléphone
-            </label>
+</div>
 
-            <input
-              id="settingsStorePhone"
-              type="tel"
-            >
+  </div>  <!-- ======================================================
+       MODALE DÉTAIL PRODUIT
+  ======================================================= -->  <div
+    id="productDetailModal"
+    class="modal"
+    aria-hidden="true"
+  ><div class="modal-overlay" onclick="closeProductDetail()"></div>
 
+<div class="modal-content">
 
-            <label>
-              WhatsApp
-            </label>
+  <button
+    class="modal-close"
+    onclick="closeProductDetail()"
+  >
+    ×
+  </button>
 
-            <input
-              id="settingsStoreWhatsapp"
-              type="tel"
-            >
+  <div id="productDetailContent"></div>
 
+</div>
 
-            <label>
-              Ville
-            </label>
-
-            <input
-              id="settingsStoreCity"
-              type="text"
-            >
-
-
-            <label>
-              Quartier
-            </label>
-
-            <input
-              id="settingsStoreNeighborhood"
-              type="text"
-            >
-
-
-            <label>
-              Adresse
-            </label>
-
-            <input
-              id="settingsStoreAddress"
-              type="text"
-            >
-
-
-            <div class="upload-box">
-
-              <strong>
-                Logo de la boutique
-              </strong>
-
-              <p>
-                Votre logo sera également utilisé
-                pour personnaliser votre QR code.
-              </p>
-
-              <input
-                id="storeLogoFile"
-                type="file"
-                accept="image/*"
-              >
-
-            </div>
-
-
-            <div class="upload-box">
-
-              <strong>
-                Image de couverture
-              </strong>
-
-              <input
-                id="storeCoverFile"
-                type="file"
-                accept="image/*"
-              >
+  </div>  <!-- ======================================================
+       TOAST / NOTIFICATION
+  ======================================================= -->  <div
+    id="toast"
+    class="toast"
+    role="alert"
+  ></div></div><!-- ========================================================
+     JAVASCRIPT APPLICATION
+========================================================= --><script src="app.js"></script></body>
+  </html>
